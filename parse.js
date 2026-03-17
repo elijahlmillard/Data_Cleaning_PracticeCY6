@@ -68,7 +68,7 @@ function normalizeWatchTime(raw) {
 function normalizeFeedback(raw) {
   if (!raw || raw.trim() === "" || raw.trim().toLowerCase() === "n/a")
     return null;
-  return raw.trim();
+  return raw.trim().toLowerCase;
 }
 
 // ============================================================

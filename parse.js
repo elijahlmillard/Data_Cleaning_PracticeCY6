@@ -1,5 +1,19 @@
 const fs = require("fs");
+const path = require("path");
 const { z } = require("zod");
+
+//read the input from the terminal
+const inputFile = process.argv[2];
+const outputDir = process.argv[3];
+
+if (!inputFile || !outputDir) {
+  console.error("Usage: node clean.js <inputFile> <outputDir>");
+  process.exit(1);
+}
+
+if (!fs.existsSync(outputDir)) {
+  fs.mkdirSync(outputDir, { recursive: true });
+}
 
 // ============================================================
 // STEP 1: NORMALIZER FUNCTIONS
@@ -83,7 +97,7 @@ const RowSchema = z.object({
 // Split lines, split fields, run normalizers, then Zod.
 // ============================================================
 
-const raw = fs.readFileSync("dirty_data_practice_2.csv", "utf8");
+const raw = fs.readFileSync(inputFile, "utf8");
 const lines = raw.trim().split("\n");
 // Skip header row (index 0)
 const dataLines = lines.slice(1);
@@ -132,10 +146,13 @@ const csvRows = cleaned.map(
   (r) =>
     `${r.UserID},${r.Name},${r.Team ?? ""},${r.VideoWatched ?? ""},${r.DateWatched ?? ""},${r.WatchTime ?? ""},${r.Feedback ?? ""}`
 );
-fs.writeFileSync("clean_video_data_2.csv", [csvHeader, ...csvRows].join("\n"));
 
-// JSON
-fs.writeFileSync("clean_video_data.json", JSON.stringify(cleaned, null, 2));
+//create files and write to them
+const csvPath = path.join(outputDir, "clean_video_data.csv");
+const jsonPath = path.join(outputDir, "clean_video_data.json");
+
+fs.writeFileSync(csvPath, [csvHeader, ...csvRows].join("\n"));
+fs.writeFileSync(jsonPath, JSON.stringify(cleaned, null, 2));
 
 // Log
 console.log("\n✅ Cleaned", cleaned.length, "rows\n");

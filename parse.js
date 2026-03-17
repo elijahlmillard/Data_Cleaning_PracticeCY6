@@ -63,6 +63,8 @@ function normalizeFeedback(raw) {
 // If something still doesn't fit, it rejects the field.
 // ============================================================
 
+
+// create a zod object that holds the criteria for each column. For example, UserID should be a positive integer, Name should be a non-empty string, Team can be a non-empty string or null, VideoWatched can be a non-empty string or null, DateWatched should match the YYYY-MM-DD format or be null, WatchTime should be a non-negative number or null, and Feedback can be a non-empty string or null.
 const RowSchema = z.object({
   UserID: z.number().int().positive(),
   Name: z.string().min(1),
@@ -81,7 +83,7 @@ const RowSchema = z.object({
 // Split lines, split fields, run normalizers, then Zod.
 // ============================================================
 
-const raw = fs.readFileSync("dirty_data_practice.csv", "utf8");
+const raw = fs.readFileSync("dirty_data_practice_2.csv", "utf8");
 const lines = raw.trim().split("\n");
 // Skip header row (index 0)
 const dataLines = lines.slice(1);
@@ -130,7 +132,7 @@ const csvRows = cleaned.map(
   (r) =>
     `${r.UserID},${r.Name},${r.Team ?? ""},${r.VideoWatched ?? ""},${r.DateWatched ?? ""},${r.WatchTime ?? ""},${r.Feedback ?? ""}`
 );
-fs.writeFileSync("clean_video_data.csv", [csvHeader, ...csvRows].join("\n"));
+fs.writeFileSync("clean_video_data_2.csv", [csvHeader, ...csvRows].join("\n"));
 
 // JSON
 fs.writeFileSync("clean_video_data.json", JSON.stringify(cleaned, null, 2));

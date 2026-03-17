@@ -1,93 +1,42 @@
-Dirty Video Watch Data Cleaning Workshop
+# Video Watch Data Parser
 
-This folder contains files for your **Guided Practice** and **Application Challenge** in the Data Cleaning Workshop.
+Cleans a dirty CSV of video watch data and outputs a cleaned CSV and JSON file.
 
----
+## Requirements
 
-## Files
+- Node.js installed
+- Zod installed (`npm install zod`)
 
-| File | Description |
-|------|--------------|
-| `dirty_data_practice.csv` | Guided practice dataset with multiple issues (missing values, inconsistent formats, invalid numbers). |
-
-| `dirty_data_practice.csv` | Challenge dataset (use same file but solve independently with all issues). |
-| `README.md` | Instructions for completing both activities. |
-
----
-
-## Activity 1: Guided Practice 
-
-### Goal
-Work in pairs to clean a dataset with **intentional data quality issues**.
-
-### Steps
-1. Open `dirty_data_practice.csv`.
-
-2. Identify the problems:
-   - Inconsistent date formats.
-   - Invalid and mixed `WatchTime` values (text, negative, missing).
-   - Inconsistent capitalization in `Name` and `Team`.
-   - Missing values in multiple columns.
-
-3. Fix the issues by creating a .js file:
-   - Convert `WatchTime` into numeric minutes.
-   - Standardize all dates to `YYYY-MM-DD`.
-   - Standardize text formatting (capitalize names, normalize teams).
-   - Handle missing values appropriately.
-
-4. Save your cleaned version as `clean_video_data.csv`.
-
-5. Record your changes in a **Data Cleaning Log**.
-https://docs.google.com/document/d/1UWixiJcAb2W8y3-IfSjdNHUkNzogrA-79m4X7M9hFx4/edit?usp=sharing
-
----
-
-## Activity 2: Application Challenge
-
-### Goal
-Clean the dataset independently and prepare it for analysis.
-
-### Steps
-1. Open `dirty_data_practice.csv`.
-
-2. Perform full cleaning:
-   - Ensure all columns have correct data types.
-   - Remove or fix invalid entries.
-   - Normalize all categorical values.
-   - Ensure no missing critical fields.
-
-3. Create new insights:
-   - Total watch time per team.
-   - Most watched videos.
-   - Average watch time per user.
-
-4. Save:
-   - `clean_video_data.csv`
-   - `clean_video_data.json`
-
-5. Document your process in a **Data Cleaning Log**.
-
----
-
-## Stretch Task: Validate JSON Schema
-
-If you finish early, validate your cleaned JSON using this schema:
-
-```json
-{
-  "type": "array",
-  "items": {
-    "type": "object",
-    "properties": {
-      "UserID": { "type": "integer" },
-      "Name": { "type": "string" },
-      "Team": { "type": "string" },
-      "VideoWatched": { "type": ["string", "null"] },
-      "DateWatched": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-      "WatchTime": { "type": ["number", "null"] },
-      "Feedback": { "type": ["string", "null"] }
-    },
-    "required": ["UserID", "Name", "Team", "DateWatched"]
-  }
-}
+## Usage
+```bash
+node clean.js <inputFile> <outputDir>
 ```
+
+## Arguments
+
+| Argument | Description | Example |
+|----------|-------------|---------|
+| `inputFile` | Path to the dirty CSV file you want to clean | `dirty_data_practise.csv` |
+| `outputDir` | Folder to write the cleaned files into (created if it doesn't exist) | `./output` |
+
+## Example
+```bash
+node clean.js dirty_data_practise.csv ./output
+```
+
+This will create:
+```
+output/
+  clean_video_data.csv
+  clean_video_data.json
+```
+
+## What It Cleans
+
+- Normalizes name and team capitalization
+- Standardizes dates to YYYY-MM-DD across four input formats
+- Removes invalid dates (impossible months/days)
+- Converts watch time text (e.g. "30 mins") to numbers
+- Removes negative watch times
+- Converts N/A and whitespace-only feedback to null
+- Handles missing fields across all columns
